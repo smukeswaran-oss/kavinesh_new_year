@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kavinesh Paint Shop | Happy New Year 2027 — 5% Offer</title>
+  <meta name="description" content="Happy New Year 2027 from Kavinesh Paint Shop (Aruppukottai & Palavanatham)! Open the interactive paint surprise and show this pass before billing for 5% OFF." />
+
+  <!-- WhatsApp / Social Link Preview -->
+  <meta property="og:title" content="🎨 Happy New Year 2027 — Kavinesh Paint Shop (5% OFF)" />
+  <meta property="og:description" content="Tap to see the New Year Paint Fall & claim your 5% Discount Pass! Show before billing." />
+  <meta property="og:image" content="banner.jpeg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Floating Top Controls -->
+    <header class="top-bar">
+      <button id="replayBtn" class="pill-btn" type="button" style="display: none;" aria-label="Replay Paint Fall">
+        🎨 <span data-i18n="replay">Replay Paint</span>
+      </button>
+      <button id="langToggle" class="pill-btn" type="button" aria-label="Switch Language">
+        🌐 <span id="langLabel">தமிழ் / EN</span>
+      </button>
+    </header>
+
+    <!-- STAGE 1: Interactive Front Gate -->
+    <section id="introGate" class="intro-gate" aria-label="New Year Surprise Gate">
+      <div class="year-badge">✨ Happy New Year 2027 ✨</div>
+      <h1 class="intro-title" data-i18n="introTitle">A Colorful Surprise Awaits!</h1>
+      <p class="intro-sub" data-i18n="introSub">
+        Tap the 2027 Paint Can below to pour fresh colors &amp; unlock your New Year gift.
+      </p>
+
+      <div id="paintCanTrigger" class="paint-can-trigger" role="button" tabindex="0" aria-label="Open 2027 Paint Surprise">
+        <div class="can-glow"></div>
+        <div class="can-lid"></div>
+        <div class="can-body">
+          <div class="can-drips">
+            <div class="can-drip"></div>
+            <div class="can-drip"></div>
+            <div class="can-drip"></div>
+            <div class="can-drip"></div>
+          </div>
+          <div class="can-label">
+            2027
+            <span>NEW YEAR</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openBtn" class="open-cta-btn" type="button">
+        🎨 <span data-i18n="openBtn">Pour Paint &amp; Enter</span>
+      </button>
+      <p class="tap-hint" data-i18n="tapHint">Tap to experience the paint fall</p>
+    </section>
+
+    <!-- STAGE 2: Unique Viscous Paint Fall Canvas -->
+    <canvas id="paintFallCanvas"></canvas>
+
+    <!-- STAGE 3: Main Shop Banner & Offer -->
+    <main id="mainContent" class="main-content">
+      <!-- Hero Banner with user's banner.jpeg -->
+      <article class="hero-banner">
+        <div class="hero-img-wrap hero-img-full">
+          <img src="banner.jpeg" alt="Kavinesh Paint Shop Happy New Year 2027 Banner" />
+        </div>
+        <div class="hero-body" style="margin-top: 0;">
+          <h2 class="shop-name">KAVINESH PAINT SHOP</h2>
+          <div class="shop-name-ta">கவினேஷ் பெயிண்ட் ஷாப்</div>
+          <p class="shop-tagline" data-i18n="tagline">
+            New Year... New Colours... New Opportunities... Let's Paint a Happier Tomorrow!
+          </p>
+          <div class="brand-pills">
+            <span class="brand-pill">Asian Paints</span>
+            <span class="brand-pill">Dulux</span>
+            <span class="brand-pill">Berger</span>
+            <span class="brand-pill">Birla Opus</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5% Discount Pass Card -->
+      <section class="discount-card" aria-label="5 Percent New Year Discount Pass">
+        <div class="discount-top">
+          <div>
+            <div class="discount-title" data-i18n="offerTitle">New Year Special Offer</div>
+            <div style="font-size: 0.8rem; color: #cbd5e1;" data-i18n="offerSub">Valid at Kavinesh Paint Shop</div>
+          </div>
+          <div class="discount-percent">5% OFF</div>
+        </div>
+
+        <div class="pass-code-box">
+          <div>
+            <div style="font-size: 0.68rem; color: #94a3b8; text-transform: uppercase;">Digital Pass ID</div>
+            <div class="pass-code" id="passCode">KPS-2027-5OFF</div>
+          </div>
+          <span class="pass-status" data-i18n="activePass">● ACTIVE</span>
+        </div>
+
+        <div class="rule-alert" data-i18n="billingRule">
+          <strong>⚠️ Important Rule:</strong> Show this screen at the counter <strong>BEFORE billing</strong> to claim your 5% discount. Once the bill is completed, the discount cannot be applied.
+        </div>
+      </section>
+
+      <!-- Interactive 2027 Wall Shade Picker -->
+      <section class="swatch-section" aria-label="Interactive Paint Color Picker">
+        <div class="section-heading">
+          <span data-i18n="swatchTitle">🎨 Pick Your 2027 Lucky Shade</span>
+        </div>
+        <p class="section-sub" data-i18n="swatchSub">Tap a color to splash &amp; preview the mood</p>
+        <div class="swatch-row" id="swatchRow">
+          <button class="swatch-btn active" type="button" data-color="#f59e0b" data-name="Golden Prosperity" style="background: #f59e0b;" aria-label="Golden Prosperity"></button>
+          <button class="swatch-btn" type="button" data-color="#ec4899" data-name="Festive Magenta" style="background: #ec4899;" aria-label="Festive Magenta"></button>
+          <button class="swatch-btn" type="button" data-color="#06b6d4" data-name="Peacock Teal" style="background: #06b6d4;" aria-label="Peacock Teal"></button>
+          <button class="swatch-btn" type="button" data-color="#10b981" data-name="Emerald Fresh" style="background: #10b981;" aria-label="Emerald Fresh"></button>
+          <button class="swatch-btn" type="button" data-color="#8b5cf6" data-name="Royal Violet" style="background: #8b5cf6;" aria-label="Royal Violet"></button>
+          <button class="swatch-btn" type="button" data-color="#ef4444" data-name="Coral Sunrise" style="background: #ef4444;" aria-label="Coral Sunrise"></button>
+        </div>
+        <div class="swatch-label">
+          <span class="swatch-dot" id="swatchDot"></span>
+          <span id="swatchName">Golden Prosperity (#F59E0B)</span>
+        </div>
+      </section>
+
+      <!-- Shop Branches & Contact Details -->
+      <section class="details-card" aria-label="Shop Branches and Details">
+        <div class="details-body">
+          <div class="section-heading" data-i18n="shopDetailsTitle">🏪 Our Branches &amp; Contact</div>
+          <p class="section-sub" data-i18n="shopMotto">Expert Guidance ★ Trusted Service ★ Best Prices</p>
+
+          <div class="branch-list">
+            <div class="branch-card">
+              <div class="branch-title">📍 Gandhi Nagar, Aruppukottai</div>
+              <a class="branch-call" href="tel:+919597118151">📞 95971 18151</a>
+            </div>
+            <div class="branch-card">
+              <div class="branch-title">📍 Palavanatham</div>
+              <a class="branch-call" href="tel:+919677518434">📞 96775 18434</a>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <a class="action-btn" href="tel:+919597118151">📞 <span data-i18n="callAruppukottai">Call Aruppukottai</span></a>
+            <a class="action-btn" href="tel:+919677518434">📞 <span data-i18n="callPalavanatham">Call Palavanatham</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WhatsApp Share Section -->
+      <section class="share-card" aria-label="Share on WhatsApp">
+        <div class="section-heading" style="justify-content: center;" data-i18n="shareTitle">
+          📲 Share with Friends &amp; Family
+        </div>
+        <p class="section-sub" style="margin-bottom: 4px;" data-i18n="shareSub">
+          Send this New Year 2027 pass on WhatsApp so they can also enjoy 5% OFF!
+        </p>
+        <button id="shareWaCardBtn" class="wa-btn" type="button">
+          <span>💬</span>
+          <span data-i18n="shareWaBtn">Share on WhatsApp</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Sticky Mobile Bottom Bar -->
+    <div id="stickyWaBar" class="sticky-wa-bar">
+      <button id="stickyWaBtn" class="sticky-wa-btn" type="button">
+        💬 <span data-i18n="shareWaBtn">Share on WhatsApp</span>
+      </button>
+      <button id="copyLinkBtn" class="copy-btn" type="button" data-i18n="copyBtn">Copy Link</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
